@@ -8,7 +8,7 @@ import { useLoans } from '../../context/LoansProvider';
 import Input from '../simple/Input';
 import useAutocomplete from '../../hooks/useAutocomplete';
 import Autocomplete from '../simple/Autocomplete';
-import { CounterpartiesRequestQuery } from '@app/shared';
+import {CounterpartiesRequestQuery, LoanTypes, PriorityTypes} from '@app/shared';
 import {CounterpartyGetClient, PagEntityGet} from "../../types/components/mappings";
 import {FormRef} from "../../types/basic";
 import {useFormRef} from "../../hooks/useFormRef";
@@ -79,11 +79,11 @@ const LoansForm = forwardRef<FormRef, LoansFormProps>(({ data = {} as NonNullabl
         }
     }, [setValue, isUpdate, timestamp, deadline, counterparty]);
 
-    const priorityOptions: SelectOption[] = useMemo(
+    const priorityOptions: SelectOption<PriorityTypes>[] = useMemo(
         () => priorities.filter(priority => priority !== fields.priority).map((priority, ind) => ({ label: priority, id: String(ind) })),
         [fields.priority, priorities]
     );
-    const typeOptions: SelectOption[] = useMemo(
+    const typeOptions: SelectOption<LoanTypes>[] = useMemo(
         () => types.filter(type => type !== fields.type).map((type, ind) => ({ label: type, id: String(ind) })),
         [fields.type, types]
     );

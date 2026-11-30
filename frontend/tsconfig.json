@@ -2,10 +2,10 @@
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "./build/",
-    "paths": {
-      "@app/shared": ["../shared/src/index.ts"]
-    },
-    "references": [{ "path": "../shared" }],
-    "jsx": "react-jsx"
-  }
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "moduleResolution": "bundler", //bundler has a very similar set of rules to vite's with respect to strictness
+    "module": "preserve"
+  },
+  "references": [{ "path": "../shared" }]
 }

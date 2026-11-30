@@ -17,6 +17,7 @@ import {useLoans} from '../../context/LoansProvider.jsx';
 import {onFormSubmit, SubmitWithoutId} from '../../helpers/utils.js';
 import {CounterpartyGetClient, PagEntityGet} from "../../types/components/mappings";
 import {FormRef} from "../../types/basic";
+import {LoanTypes, PriorityTypes} from "@app/shared";
 
 interface CounterpartyFiltersProps {
     counterparty: CounterpartyGetClient;
@@ -26,7 +27,7 @@ const CounterpartyFilters = ({counterparty}: CounterpartyFiltersProps) => {
     const {showModal, hideModal} = useModal();
     const formRef = useRef<FormRef>(null);
 
-    const priorityOptions: SelectOption[] = useMemo(
+    const priorityOptions: SelectOption<PriorityTypes>[] = useMemo(
         () => priorities.filter(priority => priority !== loansQueryParams.priority).map((priority, ind) => ({
             label: priority,
             id: String(ind)
@@ -34,7 +35,7 @@ const CounterpartyFilters = ({counterparty}: CounterpartyFiltersProps) => {
         [loansQueryParams.priority, priorities]
     );
 
-    const typeOptions: SelectOption[] = useMemo(
+    const typeOptions: SelectOption<LoanTypes>[] = useMemo(
         () => types.filter(type => type !== loansQueryParams.type).map((type, ind) => ({label: type, id: String(ind)})),
         [loansQueryParams.type, types]
     );

@@ -4,7 +4,6 @@ import {formToast} from '../../helpers/toast';
 import {daysUntilDateOnly} from '../../helpers/time';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faAt, faFlag, faPhone, faVault, faWallet} from '@fortawesome/free-solid-svg-icons';
-import {useNavigate} from 'react-router-dom';
 import SidebarComponent from './SidebarComponent';
 import {formatTimestamp} from '../../helpers/time';
 import api from '../../services/axios';
@@ -21,7 +20,6 @@ interface SidebarState {
 const defaultValue: SidebarState = {loans: [] as SidebarState['loans'], balance: [] as SidebarState['balance']}
 const Sidebar = () => {
     const [data, setData] = useState<SidebarState>(defaultValue);
-    const navigate = useNavigate();
 
     useEffect(() => {
         (async () => {

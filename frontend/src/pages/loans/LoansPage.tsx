@@ -20,7 +20,7 @@ import LoansList from '../../components/loans/LoansList';
 import {onFormSubmit, SubmitWithoutId} from '../../helpers/utils';
 import {FormRef} from "../../types/basic";
 import {PagEntityGet} from "../../types/components/mappings";
-import {CounterpartiesRequestQuery} from "@app/shared";
+import {CounterpartiesRequestQuery, LoanTypes, PriorityTypes} from "@app/shared";
 
 const LoansPage = () => {
     const {
@@ -44,11 +44,11 @@ const LoansPage = () => {
         onOptionClick: onCounterpartySelect
     });
 
-    const priorityOptions: SelectOption[] = useMemo(
+    const priorityOptions: SelectOption<PriorityTypes>[] = useMemo(
         () => priorities.filter(priority => priority !== loansQueryParams.priority).map((priority, ind) => ({label: priority, id: String(ind)})),
         [loansQueryParams.priority, priorities]
     );
-    const typeOptions: SelectOption[] = useMemo(
+    const typeOptions: SelectOption<LoanTypes>[] = useMemo(
         () => types.filter(type => type !== loansQueryParams.type).map((type, ind) => ({label: type, id: String(ind)})),
         [loansQueryParams.type, types]
     );

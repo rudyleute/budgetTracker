@@ -2,10 +2,10 @@
   "name": "@app/frontend",
   "private": true,
   "version": "0.0.0",
-  "type": "commonjs",
+  "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --build && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
