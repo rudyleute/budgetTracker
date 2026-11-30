@@ -35,7 +35,6 @@
     "react-toastify": "^11.0.5",
     "tailwind-merge": "^3.3.1",
     "tailwindcss": "^4.1.16",
-    "tsc": "^2.0.4",
     "uuid": "^13.0.0"
   },
   "devDependencies": {
