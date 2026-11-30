@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./build/",
+    "paths": {
+      "@app/shared": ["../shared/src/index.ts"]
+    },
+    "references": [{ "path": "../shared" }],
+    "jsx": "react-jsx"
+  }
+}
