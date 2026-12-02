@@ -1,16 +1,16 @@
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
-DO $$BEGIN
-   CREATE TYPE loan_types AS ENUM ('borrowed', 'lent');
+DO 'BEGIN
+    CREATE TYPE loan_types AS ENUM (''borrowed'', ''lent'');
 EXCEPTION WHEN duplicate_object THEN
    NULL;  -- ignore the error
-END;$$;
+END;';
 
-DO $$BEGIN
-   CREATE TYPE priority_types AS ENUM ('low', 'medium', 'high');
+DO 'BEGIN
+   CREATE TYPE priority_types AS ENUM (''low'', ''medium'', ''high'');
 EXCEPTION WHEN duplicate_object THEN
    NULL;  -- ignore the error
-END;$$;
+END;';
 
 
 CREATE TABLE IF NOT EXISTS users
