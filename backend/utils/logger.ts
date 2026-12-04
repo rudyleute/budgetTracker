@@ -15,7 +15,7 @@ const logFormat = winston.format.combine(
 );
 
 const logger = winston.createLogger({
-    level: process.env.LOG_LEVEL || 'info',
+    level: process.env.WINSTON_LOG_LEVEL || 'info',
     format: logFormat,
     transports: [
         new winston.transports.Console({

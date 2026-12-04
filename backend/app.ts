@@ -68,4 +68,4 @@ app.use((err: Error, req: Request, res: Response<CustomError>, _next: NextFuncti
     res.status(500).json({ message: 'Internal server error' });
 });
 
-app.listen(process.env.PORT, () => logger.info(`Server running on port ${process.env.PORT}`));
+app.listen(process.env.SERVER_PORT, () => logger.info(`Server running on port ${process.env.SERVER_PORT}`));

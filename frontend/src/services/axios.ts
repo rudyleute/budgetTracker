@@ -7,7 +7,7 @@ import {AllowedNPagResClient, AllowedPagResClient, AllowedResClient} from "../ty
 import {CustomError} from "@app/shared";
 
 const API_BASE_URL = process.env.MODE === 'production'
-    ? process.env.VITE_BACKEND_URL
+    ? process.env.VITE_PROD_SERVER_URL
     : 'http://localhost:8080';
 
 const instance = axios.create({
